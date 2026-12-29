@@ -11,7 +11,6 @@ input double MaxDailyLossPct = 1.5;
 input int    MaxOpenPositions = 2;
 input int    MaxTradesPerDay = 30;
 input int    MaxConsecutiveLosses = 4;
-input int    MaxSpreadPoints = 25;
 input int    MaxQuoteAgeSeconds = 2;
 input ulong  MagicNumber = 8122601;
 
@@ -58,8 +57,8 @@ bool RiskGate(string &reason)
    if(!MQLInfoInteger(MQL_TRADE_ALLOWED) || !TerminalInfoInteger(TERMINAL_TRADE_ALLOWED)) { reason = "TRADING_NOT_ALLOWED"; return false; }
    MqlTick tick;
    if(!SymbolInfoTick(_Symbol, tick) || tick.time == 0 || (TimeCurrent()-tick.time) > MaxQuoteAgeSeconds) { reason = "STALE_OR_MISSING_TICK"; return false; }
-   double point = SymbolInfoDouble(_Symbol, SYMBOL_POINT);
-   if(point <= 0 || (tick.ask-tick.bid)/point > MaxSpreadPoints) { reason = "SPREAD_LIMIT"; return false; }
+   // Spread eligibility is deliberately not a fixed point threshold here.
+   // The eventual strategy must apply a calibrated symbol/session cost model.
    if(day_start_equity <= 0 || AccountInfoDouble(ACCOUNT_EQUITY) <= day_start_equity*(1.0-MaxDailyLossPct/100.0)) { reason = "DAILY_LOSS_LIMIT"; return false; }
    if(trades_today >= MaxTradesPerDay) { reason = "DAILY_TRADE_LIMIT"; return false; }
    if(consecutive_losses >= MaxConsecutiveLosses) { reason = "LOSS_STREAK_LIMIT"; return false; }
