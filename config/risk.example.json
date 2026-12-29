@@ -6,8 +6,18 @@
   "max_open_positions": 2,
   "max_trades_per_day": 30,
   "max_consecutive_losses": 4,
-  "max_spread_points": 25,
   "max_quote_age_ms": 1500,
+  "spread_filter": {
+    "mode": "SYMBOL_SESSION_COST_MODEL",
+    "requires_calibration_before_trading": true,
+    "reject_if_expected_net_edge_after_costs_is_non_positive": true
+  },
+  "session_filter": {
+    "timezone_storage": "UTC",
+    "daylight_saving_aware": true,
+    "broker_rollover_window_requires_measurement": true,
+    "high_impact_news_filter_required": true
+  },
   "allow_hedging": false,
   "martingale": false,
   "grid": false
