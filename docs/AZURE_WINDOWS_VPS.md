@@ -105,3 +105,25 @@ Initial low-resource profile:
 - Do not put account credentials, API keys, or personal identity data in logs.
 - Keep the machine patched and use a separate non-admin Windows account for MT5 where practical.
 - Provide a manual kill switch and fail closed on terminal disconnect, stale tick, abnormal spread, clock drift, or state mismatch.
+
+## 9. Account offer, verification, and expiry
+
+The public Azure Free Account page currently advertises USD 200 credit for up to 30 days and specified free-service quotas for 12 months. Microsoft states that the free account is for eligible new customers and signup may use phone/payment-card verification; a temporary USD 1 authorization may appear and be reversed. Check the current offer terms for the user's country and account. Do not create duplicate accounts to attempt to obtain another offer.
+
+The USD 200 credit is time-limited and is not a permanent VM budget. Microsoft says that if the user does not move to Pay-As-You-Go after the trial period/credit expiry, the account and services are disabled; moving to Pay-As-You-Go allows usage beyond free quotas to be billed. Therefore, do not upgrade merely to keep VORTEX running. Require explicit cost approval before any upgrade.
+
+Credit and service exclusions/eligibility can vary by offer terms. Third-party Marketplace purchases are excluded from the trial credit. Do not assume Spot VMs or specialized licensing benefits qualify.
+
+Azure for Students is a separate offer for eligible students and has its own eligibility checks, credit, and service terms. It is not a reason to assume the user qualifies; check the official page and institution requirements:
+https://azure.microsoft.com/en-us/free/students/
+
+## 10. Bandwidth and disk quota interpretation
+
+Microsoft's free-services page currently lists 15 GB outbound bandwidth for 12 months and 100 GB outbound bandwidth always-free. These are separate published quotas; confirm which applies to the subscription, region, destination, and traffic type in Cost Management. The MT5 terminal's market-data traffic is likely modest relative to these figures, but Windows updates, downloads, remote desktop, and backups also consume egress.
+
+Do not hard-code the claim that every account receives two free P6 disks or a universal 2-million-managed-disk-I/O allowance. Disk offers and transaction treatment are service-specific and can change. Select a 64-GiB P6 only when the current portal's free-service meter explicitly covers that exact disk configuration. Managed-disk billing depends on provisioned disk tier/size, snapshots, transactions, and outbound transfers. The disk being 64 GiB does not by itself prove it is free.
+
+References:
+- https://azure.microsoft.com/en-us/pricing/free-services/
+- https://learn.microsoft.com/en-us/azure/virtual-machines/windows/disks-types
+- https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account
