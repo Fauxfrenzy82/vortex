@@ -1,0 +1,14 @@
+{
+  "mode": "DEMO_ONLY",
+  "enable_trading": false,
+  "risk_per_trade_pct": 0.25,
+  "max_daily_equity_loss_pct": 1.5,
+  "max_open_positions": 2,
+  "max_trades_per_day": 30,
+  "max_consecutive_losses": 4,
+  "max_spread_points": 25,
+  "max_quote_age_ms": 1500,
+  "allow_hedging": false,
+  "martingale": false,
+  "grid": false
+}
